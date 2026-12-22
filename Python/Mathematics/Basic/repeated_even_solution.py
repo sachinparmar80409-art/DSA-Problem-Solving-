@@ -56,8 +56,8 @@ class Solution:
 
         return power
 
-obj = Solution()
-print(obj.nthPosition(100))    
+# obj = Solution()
+# print(obj.nthPosition(100))    
 
       
 
