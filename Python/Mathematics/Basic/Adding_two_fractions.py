@@ -13,9 +13,9 @@ class Solution:
         return self.ans 
 
 
-obj = Solution()
+# obj = Solution()
 
-result = obj.addFraction(2, 3, 3, 4)
+# result = obj.addFraction(2, 3, 3, 4)
 
-print(result)      
+# print(result)      
         
