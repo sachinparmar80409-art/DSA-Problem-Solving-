@@ -76,7 +76,62 @@ class Solution:
         sum_cube = 0 
         for i in range(1,self.n_+1) : 
             sum_cube = sum_cube + (i**3)
-        return sum_cube   
+        return sum_cube  
+
+    def median_of_array(self,arr): 
+        self.array = arr 
+        mid_index = len(self.array)//2
+        return_value = 0
+        if len(self.array) % 2!=0 : 
+            return_value = self.array[mid_index]
+        else : 
+            return_value = (self.array[(mid_index)]+ self.array[(mid_index-1 )])/2
+        return return_value        
+
+    def closest(self,n,m ): 
+        self.n = n 
+        self.m = m 
+        self.lower_multiple, self.upper_multiple = self.lower_upper_multiple()
+        # return self.upper_multiple, self.lower_multiple
+        # let make a another method for calculating the upper and lower multiple 
+        return self.distance_from_n()
+    def lower_upper_multiple(self): 
+        floor_value = self.n//self.m
+        self.lower = floor_value * self.m 
+        self.higher = (floor_value + 1) * self.m 
+        return self.lower, self.higher  
+    # making another method for return the result that is closest to m and divisible by n 
+    def distance_from_n(self): 
+        lower_distance = abs(self.n- self.lower_multiple)   
+        upper_distance = abs(self.n - self.upper_multiple)
+        if lower_distance < upper_distance: 
+            return self.lower_multiple
+        if upper_distance> lower_distance: 
+            return self.lower_multiple
+        else : 
+            if abs(self.lower_multiple)> abs(self.upper_multiple) : 
+                return self.lower_multiple
+            return self.upper_multiple
+
+    def count_perfect_squares_till_N(self,n): 
+        self.n = n 
+        self.array_of_perfect_square = []
+        for i in range (1,self.n+ 1 ): 
+            # we apply the binary search on each iteration for checking that any number is perfect square or not 
+            self.low_value = 0 
+            self.high_value = i 
+            
+            while self.high_value > self.low_value: 
+                self.mid_value = (self.high_value + self.low_value)//2
+                if self.mid_value* self.mid_value == i :
+                    self.array_of_perfect_square.append(self.mid_value) 
+                    break  
+                    # self.high_value = self.mid_value + 1 
+                elif self.mid_value * self.mid_value< i : 
+                    self.low_value = self.mid_value + 1
+                else : 
+                    self.high_value = self.mid_value - 1  
+        return len(self.array_of_perfect_square)              
 
 
     
@@ -86,4 +141,4 @@ class Solution:
     
     
 m = Solution()
-print(m.cube_sum(5))         
+print(m.count_perfect_squares_till_N(50)) 
