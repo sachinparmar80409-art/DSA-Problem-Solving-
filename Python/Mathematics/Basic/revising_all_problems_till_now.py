@@ -121,7 +121,7 @@ class Solution:
             self.low_value = 0 
             self.high_value = i 
             
-            while self.high_value > self.low_value: 
+            while self.high_value >= self.low_value:         # if we do not put equal condition then the loop terminates without checking the last remaining element.
                 self.mid_value = (self.high_value + self.low_value)//2
                 if self.mid_value* self.mid_value == i :
                     self.array_of_perfect_square.append(self.mid_value) 
@@ -131,14 +131,41 @@ class Solution:
                     self.low_value = self.mid_value + 1
                 else : 
                     self.high_value = self.mid_value - 1  
-        return len(self.array_of_perfect_square)              
+        return len(self.array_of_perfect_square)             
 
 
-    
+    def mean_of_array(self,arr): 
+        self.arr = arr 
+        self.total = 0
+        total_number_of_elements= len(self.arr) 
+        for i in self.arr: 
+            self.total = self.total + i 
+        self.average = (self.total)// (total_number_of_elements)
+        return self.average
+
+    def check_for_powers(self, x, y):
+        
+        if x == 1:
+            if y == 1:
+                return True
+            else:
+                return False
+
+        power = 1
+
+        while power <= y:
+
+            if power == y:
+                return True
+
+            power = power * x
+
+        return False
+        
 
 
 
     
     
 m = Solution()
-print(m.count_perfect_squares_till_N(50)) 
+print(m.check_for_powers(2,8)) 
